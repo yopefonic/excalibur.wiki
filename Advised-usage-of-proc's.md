@@ -55,16 +55,26 @@ class Excalibur::AlbumDecorator < Excalibur::Decorator
   # access an attribute of the object directly
   excalibur_set_description_content :body, proc { |obj| obj.description }
 
-  # using the preset decorator instance method to render the title and description
-  excalibur_set_meta_tag :name, 'twitter:title', proc { |obj| obj.render_title }
-  excalibur_set_meta_tag :name, 'twitter:description', proc { |obj| obj.render_description }
+  # using the preset decorator instance method to render the title and 
+  # description
+  excalibur_set_meta_tag :name, 'twitter:title', proc { |obj| 
+    obj.render_title 
+  }
+  excalibur_set_meta_tag :name, 'twitter:description', proc { |obj| 
+    obj.render_description 
+  }
 
-  excalibur_set_meta_tag :property, 'og:title', proc { |obj| obj.render_title }
-  excalibur_set_meta_tag :property, 'og:description', proc { |obj| obj.render_description }
+  excalibur_set_meta_tag :property, 'og:title', proc { |obj| 
+    obj.render_title 
+  }
+  excalibur_set_meta_tag :property, 'og:description', proc { |obj| 
+    obj.render_description 
+  }
 
   def title_body
-    # you have access to view helper methods using the h variable. Use this to access 
-    # things like I18n or any other text helpers you would like to use.
+    # you have access to view helper methods using the h variable. Use this 
+    # to access things like I18n or any other text helpers you would like 
+    # to use.
     h.t('excalibur.album.title', name: name, user_name: user.name)
   end
 end
