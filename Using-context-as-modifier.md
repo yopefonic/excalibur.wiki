@@ -1,5 +1,3 @@
-> WORK IN PROGRESS
-
 Sometimes you have a page with the same object but that is presented in a different way. For instance you might have a user profile with different areas and you might want to set the title of the page slightly different. Of course you could pass a new configuration into the ```entitle``` view method but that can be a hassle and put some logic into the view if you're not careful. 
 
 You can pass options to the decorator when you entitle an object. The second parameter takes an options hash that can include ```:config``` for a full config but also ```:context``` with a hash. This can be anything that you would like so you can use it to switch between the different titles without actually having to create a whole new configuration.
