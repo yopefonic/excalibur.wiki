@@ -14,7 +14,9 @@ You are building an app that has photo albums and you are presenting an album of
 * Description in the standard, OpenGraph and Twitter Card meta tags.
 * Twitter handle of the user for Twitter Card.
 * Twitter Card type
+* Twitter Card image tags based on what type of card
 * Facebook OpenGraph type
+* Facebook OpenGraph image(s)
 
 ### application models
 
@@ -41,7 +43,7 @@ end
 class Photo < ActiveRecord::Base
   belongs_to :album
 
-  attr_accessor :file
+  attr_accessor :file_url
 end
 ```
 
@@ -57,25 +59,60 @@ class Excalibur::AlbumDecorator < Excalibur::Decorator
 
   # using the preset decorator instance method to render the title and 
   # description
-  excalibur_set_meta_tag :name, 'twitter:title', proc { |obj| 
-    obj.render_title 
-  }
-  excalibur_set_meta_tag :name, 'twitter:description', proc { |obj| 
-    obj.render_description 
-  }
+  excalibur_set_meta_tag :name, 'twitter:title', proc { |obj| obj.render_title }
+  excalibur_set_meta_tag :name, 'twitter:description', proc { |obj| obj.render_description }
+  excalibur_set_meta_tag :name, 'twitter:creator', proc { |obj| obj.user.twitter_name }
+  # twitter type will change if the album has none, 1 or more images. 
+  # This logic is a little more complex so putting it in a method makes 
+  # sense.
+  excalibur_set_meta_tag :name, 'twitter:card', proc { |obj| obj.twitter_type }
+  # based on the type we will either need one of these image tags, or
+  # none. The methods calls will return the url or nil depending on what 
+  # type the twitter card is. A return of nil will not render a meta tag.
+  excalibur_set_meta_tag :name, 'twitter:image', proc { |obj| obj.twitter_single_url }
+  excalibur_set_meta_tag :name, 'twitter:image0', proc { |obj| obj.twitter_gallery_image(0) }
+  excalibur_set_meta_tag :name, 'twitter:image1', proc { |obj| obj.twitter_gallery_image(1) }
+  excalibur_set_meta_tag :name, 'twitter:image2', proc { |obj| obj.twitter_gallery_image(2) }
+  excalibur_set_meta_tag :name, 'twitter:image3', proc { |obj| obj.twitter_gallery_image(3) }
 
-  excalibur_set_meta_tag :property, 'og:title', proc { |obj| 
-    obj.render_title 
-  }
-  excalibur_set_meta_tag :property, 'og:description', proc { |obj| 
-    obj.render_description 
-  }
+  excalibur_set_meta_tag :property, 'og:title', proc { |obj| obj.render_title }
+  excalibur_set_meta_tag :property, 'og:description', proc { |obj| obj.render_description }
+  # facebook does not have a type for galley
+  excalibur_set_meta_tag :property, 'og:type', 'other'
+  # facebook can take multiple og:image tags
+  excalibur_set_meta_tag :property, 'og:image', proc { |obj| obj.image_urls }
 
   def title_body
     # you have access to view helper methods using the h variable. Use this 
     # to access things like I18n or any other text helpers you would like 
     # to use.
     h.t('excalibur.album.title', name: name, user_name: user.name)
+  end
+
+  # code that you can use multiple times for different tags can be best put 
+  # in a method so you're not repeating yourself.
+  def image_urls(limit = 4)
+    photos.limit(limit).map { |p| p.file_url }
+  end
+
+  # more complex logic can be tested more easily and without testing the 
+  #  function of configurations by creating a method for it instead of 
+  # putting it in a proc
+  def twitter_type
+    case photos.count
+    when 0 then 'summary'
+    when 1 then 'photo'
+    else        'gallery'
+    end
+  end
+
+  # if a value is returned with nil it will not be rendered.
+  def twitter_gallery_image(id)
+    image_urls[id] if twitter_type == 'gallery'
+  end
+
+  def twitter_single_url
+    image_urls.first if twitter_type == 'photo'
   end
 end
 ```
