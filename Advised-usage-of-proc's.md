@@ -1,5 +1,3 @@
-> WORK IN PROGRESS
-
 In order for Excalibur to be completely customizable you can use a ruby proc to add your own logic. It is however something that you might want to test as well! Especially when you logic get's more complex it will be useful to use your decorator to delegate some of the responsibility there instead of relying on a proc that is run on render. This way you can test the functionality isolated of the overall functionality and separate concerns.
 
 ## Example: Photo album app.
@@ -116,3 +114,9 @@ class Excalibur::AlbumDecorator < Excalibur::Decorator
   end
 end
 ```
+
+## Explanation
+
+As you can see in the example above by using the strengths of your decorator you can house complex logic, re-use code and make it more testable. By using your decorator correctly you can make your code more readable even when the code is more complex. Use functions of your decorator in such a way that you can re-use your code as meta tags for multiple platform often require you to provide them with the same information. And last but not least, don't forget to write some tests for it and test it without having to render it on the page.
+
+The proc is a powerful tool but can be a handful when dealing with it the wrong way. So be careful and make sure you separate concerns nicely ;-).
