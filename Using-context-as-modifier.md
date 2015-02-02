@@ -26,9 +26,9 @@ end
 
 ```ruby
 class Excalibur::UserDecorator < Excalibur::Decorator
-  excalibur_set_title_content :prefix, 'my_site | '
-  excalibur_set_title_content :body, proc { |obj| "user: #{obj.name}" }
-  excalibur_set_title_content :suffix, proc { |obj| obj.title_suffix }
+  exc_title_content :prefix, 'my_site | '
+  exc_title_content :body, proc { |obj| "user: #{obj.name}" }
+  exc_title_content :suffix, proc { |obj| obj.title_suffix }
 
   # @context gives you access to the context passed into the options 
   # during entitle. It is also available as obj.context
