@@ -50,35 +50,35 @@ end
 ```ruby 
 class Excalibur::AlbumDecorator < Excalibur::Decorator
   # access the title_body instance method for the decorator
-  excalibur_set_title_content :body, proc { |obj| obj.title_body }
+  exc_title_content :body, proc { |obj| obj.title_body }
 
   # access an attribute of the object directly
-  excalibur_set_description_content :body, proc { |obj| obj.description }
+  exc_description_content :body, proc { |obj| obj.description }
 
   # using the preset decorator instance method to render the title and 
   # description
-  excalibur_set_meta_tag :name, 'twitter:title', proc { |obj| obj.render_title }
-  excalibur_set_meta_tag :name, 'twitter:description', proc { |obj| obj.render_description }
-  excalibur_set_meta_tag :name, 'twitter:creator', proc { |obj| obj.user.twitter_name }
+  exc_meta_tag :name, 'twitter:title', proc { |obj| obj.render_title }
+  exc_meta_tag :name, 'twitter:description', proc { |obj| obj.render_description }
+  exc_meta_tag :name, 'twitter:creator', proc { |obj| obj.user.twitter_name }
   # twitter type will change if the album has none, 1 or more images. 
   # This logic is a little more complex so putting it in a method makes 
   # sense.
-  excalibur_set_meta_tag :name, 'twitter:card', proc { |obj| obj.twitter_type }
+  exc_meta_tag :name, 'twitter:card', proc { |obj| obj.twitter_type }
   # based on the type we will either need one of these image tags, or
   # none. The methods calls will return the url or nil depending on what 
   # type the twitter card is. A return of nil will not render a meta tag.
-  excalibur_set_meta_tag :name, 'twitter:image', proc { |obj| obj.twitter_single_url }
-  excalibur_set_meta_tag :name, 'twitter:image0', proc { |obj| obj.twitter_gallery_image(0) }
-  excalibur_set_meta_tag :name, 'twitter:image1', proc { |obj| obj.twitter_gallery_image(1) }
-  excalibur_set_meta_tag :name, 'twitter:image2', proc { |obj| obj.twitter_gallery_image(2) }
-  excalibur_set_meta_tag :name, 'twitter:image3', proc { |obj| obj.twitter_gallery_image(3) }
+  exc_meta_tag :name, 'twitter:image', proc { |obj| obj.twitter_single_url }
+  exc_meta_tag :name, 'twitter:image0', proc { |obj| obj.twitter_gallery_image(0) }
+  exc_meta_tag :name, 'twitter:image1', proc { |obj| obj.twitter_gallery_image(1) }
+  exc_meta_tag :name, 'twitter:image2', proc { |obj| obj.twitter_gallery_image(2) }
+  exc_meta_tag :name, 'twitter:image3', proc { |obj| obj.twitter_gallery_image(3) }
 
-  excalibur_set_meta_tag :property, 'og:title', proc { |obj| obj.render_title }
-  excalibur_set_meta_tag :property, 'og:description', proc { |obj| obj.render_description }
+  exc_meta_tag :property, 'og:title', proc { |obj| obj.render_title }
+  exc_meta_tag :property, 'og:description', proc { |obj| obj.render_description }
   # facebook does not have a type for galley
-  excalibur_set_meta_tag :property, 'og:type', 'other'
+  exc_meta_tag :property, 'og:type', 'other'
   # facebook can take multiple og:image tags
-  excalibur_set_meta_tag :property, 'og:image', proc { |obj| obj.image_urls }
+  exc_meta_tag :property, 'og:image', proc { |obj| obj.image_urls }
 
   def title_body
     # you have access to view helper methods using the h variable. Use this 
